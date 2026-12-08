@@ -1,0 +1,6 @@
+# Períodos de alta demanda além dos feriados nacionais (que o sistema calcula sozinho).
+# Datas no formato MM-DD; o período vale para todos os anos.
+high_season:
+  - {name: Férias de janeiro, start: "01-01", end: "01-31"}
+  - {name: Férias de julho, start: "07-01", end: "07-31"}
+  - {name: Natal e Ano Novo, start: "12-18", end: "12-31"}
