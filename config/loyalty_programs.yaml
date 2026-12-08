@@ -1,0 +1,10 @@
+# Custo de referência do milheiro (R$ por 1.000 milhas). Valores de exemplo, não são preços de mercado.
+programs:
+  - {code: LATAM_PASS, name: LATAM Pass, airline: LA, default_cost_per_1000: 25.00}
+  - {code: SMILES, name: Smiles, airline: G3, default_cost_per_1000: 17.00}
+  - {code: AZUL_FIDELIDADE, name: Azul Fidelidade, airline: AD, default_cost_per_1000: 20.00}
+
+# Programas de pontos de origem usados em transferências, com o custo de referência do milheiro de pontos.
+points_programs:
+  - {code: LIVELO, name: Livelo, default_cost_per_1000: 35.00}
+  - {code: ESFERA, name: Esfera, default_cost_per_1000: 35.00}

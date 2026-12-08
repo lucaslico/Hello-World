@@ -1250,3 +1250,21 @@ A lista inicial de origens passa a incluir a Região Sul, mantendo a regra de qu
 - IGU – Foz do Iguaçu
 
 Outros aeroportos do Sul com voos regulares (por exemplo JOI, LDB, MGF, XAP e CXJ) podem ser ativados depois, conforme o volume de consultas disponível.
+
+# 23. ALTERAÇÕES DA VERSÃO 1.2 (08/12/2026)
+
+## 23.1. Fontes gratuitas por chamada direta e navegador
+
+A seção 7.4 e o item "Não começar implementando scraping" da seção 10 passam a admitir coleta direta nos sites públicos (Google Flights, Smiles, LATAM, Azul e GOL) como alternativa gratuita às APIs pagas, desde que respeitadas as regras abaixo, detalhadas em `FONTES_GRATUITAS.md`:
+
+1. Consultar apenas o que um visitante vê sem login. Qualquer uso de login depende de decisão explícita do responsável e de conta dedicada.
+2. Manter ritmo de pessoa, com intervalos e horários configuráveis e pausa automática ao detectar bloqueio.
+3. Não resolver CAPTCHA, não falsificar sinais de proteção antirrobô e não usar proxies rotativos para escapar de bloqueios.
+4. Isolar cada site em um adaptador próprio, com status de execução registrado, para que a falha de um não afete os demais.
+5. Enviar ao assinante apenas preço, horário da confirmação e link de reserva.
+
+Os endereços e formatos de cada site serão descobertos a partir de arquivos HAR gerados conforme `GUIA_HAR.md`.
+
+## 23.2. Execução
+
+Na fase inicial o sistema roda no computador do responsável, com Docker Compose. A migração para um servidor pequeno acontece depois da validação.

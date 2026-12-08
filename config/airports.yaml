@@ -1,0 +1,39 @@
+# Aeroportos de origem e de destino.
+# "group" agrupa aeroportos da mesma cidade para pesquisa conjunta (ex.: SAO = GRU + CGH + VCP).
+# "tier" define a frequência de monitoramento da origem: priority, intermediate ou low.
+# Para desativar um aeroporto sem apagá-lo, use active: false.
+
+origins:
+  # Sudeste
+  - {iata: GRU, city: São Paulo/Guarulhos, state: SP, region: Sudeste, group: SAO, tier: priority}
+  - {iata: CGH, city: São Paulo/Congonhas, state: SP, region: Sudeste, group: SAO, tier: priority}
+  - {iata: VCP, city: Campinas, state: SP, region: Sudeste, group: SAO, tier: priority}
+  - {iata: GIG, city: Rio de Janeiro/Galeão, state: RJ, region: Sudeste, group: RIO, tier: priority}
+  - {iata: SDU, city: Rio de Janeiro/Santos Dumont, state: RJ, region: Sudeste, group: RIO, tier: priority}
+  - {iata: CNF, city: Belo Horizonte/Confins, state: MG, region: Sudeste, group: BHZ, tier: priority}
+  - {iata: VIX, city: Vitória, state: ES, region: Sudeste, group: VIX, tier: intermediate}
+  # Nordeste
+  - {iata: SSA, city: Salvador, state: BA, region: Nordeste, group: SSA, tier: priority}
+  - {iata: REC, city: Recife, state: PE, region: Nordeste, group: REC, tier: priority}
+  - {iata: FOR, city: Fortaleza, state: CE, region: Nordeste, group: FOR, tier: priority}
+  - {iata: NAT, city: Natal, state: RN, region: Nordeste, group: NAT, tier: intermediate}
+  - {iata: JPA, city: João Pessoa, state: PB, region: Nordeste, group: JPA, tier: intermediate}
+  - {iata: MCZ, city: Maceió, state: AL, region: Nordeste, group: MCZ, tier: intermediate}
+  - {iata: AJU, city: Aracaju, state: SE, region: Nordeste, group: AJU, tier: low}
+  - {iata: THE, city: Teresina, state: PI, region: Nordeste, group: THE, tier: low}
+  - {iata: SLZ, city: São Luís, state: MA, region: Nordeste, group: SLZ, tier: low}
+  - {iata: IOS, city: Ilhéus, state: BA, region: Nordeste, group: IOS, tier: low}
+  # Sul
+  - {iata: POA, city: Porto Alegre, state: RS, region: Sul, group: POA, tier: priority}
+  - {iata: FLN, city: Florianópolis, state: SC, region: Sul, group: FLN, tier: priority}
+  - {iata: CWB, city: Curitiba, state: PR, region: Sul, group: CWB, tier: priority}
+  - {iata: NVT, city: Navegantes, state: SC, region: Sul, group: NVT, tier: intermediate}
+  - {iata: IGU, city: Foz do Iguaçu, state: PR, region: Sul, group: IGU, tier: low}
+
+destinations:
+  - {iata: MCO, city: Orlando, country: US}
+  - {iata: LAX, city: Los Angeles, country: US}
+  - {iata: JFK, city: Nova York/JFK, country: US}
+  - {iata: EWR, city: Nova York/Newark, country: US}
+  - {iata: CDG, city: Paris/Charles de Gaulle, country: FR}
+  - {iata: ORY, city: Paris/Orly, country: FR}

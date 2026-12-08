@@ -69,7 +69,11 @@ Uma combinação vira candidata quando o preço indicativo fica abaixo de um lim
 
 Se as estatísticas fossem calculadas apenas com as confirmações, o histórico ficaria enviesado para baixo, porque só seriam confirmadas as combinações que já pareciam baratas. Por isso, uma parte fixa da cota da SerpApi é usada numa amostra regular e pré-definida de datas para cada par (por exemplo, toda semana, as mesmas posições relativas: ida em 30, 60, 90, 120, 180 e 270 dias, com permanências de 7 e 10 dias). É essa amostra que define os percentis usados na classificação de oportunidades.
 
-### Distribuição sugerida da cota mensal
+### Fonte gratuita para as camadas 2 e 3
+
+Com a decisão de priorizar fontes gratuitas (seção 23 da especificação), as camadas 2 e 3 passam a usar o Google Flights por chamada direta, rodando no PC, com ritmo inicial de uma consulta a cada 20 segundos (cerca de 2.900 por dia). A SerpApi fica como reserva no plano gratuito. Detalhes e regras em `FONTES_GRATUITAS.md`; o ritmo e as cotas de cada fonte ficam em `config/monitoring.yaml`.
+
+### Distribuição sugerida da cota mensal (caso a SerpApi seja contratada)
 
 Considerando o plano de 15.000 buscas da SerpApi (US$ 150 por mês):
 
