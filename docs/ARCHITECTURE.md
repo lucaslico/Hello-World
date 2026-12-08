@@ -49,7 +49,7 @@ A arquitetura parte de um fato medido na Fase 0: uma varredura completa exige ce
                               └────────┬──────────┘
                                        │
                               ┌────────▼──────────┐
-                              │ Telegram → WhatsApp│
+                              │Telegram → WhatsApp│
                               └───────────────────┘
 ```
 
