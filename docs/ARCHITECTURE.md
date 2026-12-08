@@ -5,7 +5,7 @@
 
 ## Resumo
 
-A arquitetura parte de um fato medido na Fase 0: uma varredura completa exige cerca de 305 mil consultas, e a única fonte gratuita com cobertura ampla (Travelpayouts) trabalha com preços em cache. Por isso, a coleta foi dividida em três camadas com papéis diferentes. A varredura ampla usa a Travelpayouts para descobrir onde estão os preços baixos, a confirmação usa a SerpApi em tempo real apenas nas combinações candidatas, e uma amostragem de referência, também pela SerpApi, alimenta as estatísticas com dados não enviesados. O módulo de milhas nasce com a interface pronta e um adaptador manual, até que haja contrato com Buscamilhas ou Moblix. A saída do sistema é um resumo curado por assinante, enviado pela WhatsApp Cloud API, enquanto o Telegram fica restrito a alertas internos de operação.
+A arquitetura parte de um fato medido na Fase 0: uma varredura completa exige cerca de 305 mil consultas, e a única fonte gratuita com cobertura ampla (Travelpayouts) trabalha com preços em cache. Por isso, a coleta foi dividida em três camadas com papéis diferentes. A varredura ampla usa a Travelpayouts para descobrir onde estão os preços baixos, a confirmação usa a SerpApi em tempo real apenas nas combinações candidatas, e uma amostragem de referência, também pela SerpApi, alimenta as estatísticas com dados não enviesados. O módulo de milhas nasce com a interface pronta e um adaptador manual, até que haja contrato com Buscamilhas ou Moblix. Na fase de validação, as oportunidades chegam ao responsável pela EasyGoing por um bot do Telegram, prontas para serem encaminhadas aos clientes; depois, a entrega passa a ser feita diretamente aos assinantes pelo WhatsApp.
 
 ---
 
@@ -49,7 +49,7 @@ A arquitetura parte de um fato medido na Fase 0: uma varredura completa exige ce
                               └────────┬──────────┘
                                        │
                               ┌────────▼──────────┐
-                              │ WhatsApp Cloud API│
+                              │ Telegram → WhatsApp│
                               └───────────────────┘
 ```
 
@@ -126,9 +126,13 @@ Além das tabelas da seção 11 da especificação:
 
 ### 6.2. Envio
 
-O sistema gera um resumo por assinante a partir das suas preferências (por exemplo, quem mora em Curitiba recebe as oportunidades saindo de CWB e de cidades próximas configuradas). Antes do envio, cada tarifa é reconfirmada se a última confirmação tiver passado de um limite configurável, e a mensagem informa o horário dessa confirmação. O envio usa modelos aprovados pela Meta na Cloud API, e a deduplicação impede que a mesma oportunidade seja reenviada sem mudança relevante de preço ou disponibilidade.
+O envio acontece em duas etapas.
 
-O Telegram permanece como canal interno da equipe para falhas de integração, cota esgotada e oportunidades excepcionais que merecem revisão antes do resumo.
+**Etapa de validação (Telegram para o responsável).** O bot do Telegram envia ao responsável pela EasyGoing as oportunidades confirmadas, já formatadas para serem encaminhadas sem edição a clientes ou a grupos de WhatsApp. Cada mensagem traz o horário da última confirmação do preço. Esse é o mesmo modelo usado hoje pelos concorrentes brasileiros, que publicam manualmente em grupos silenciosos de WhatsApp (ver `PESQUISA_MERCADO.md`), e permite validar a qualidade dos alertas antes de automatizar a entrega.
+
+**Etapa de escala (WhatsApp para o assinante).** O sistema gera um resumo por assinante a partir das suas preferências (por exemplo, quem mora em Curitiba recebe as oportunidades saindo de CWB e de cidades próximas configuradas). Antes do envio, cada tarifa é reconfirmada se a última confirmação tiver passado de um limite configurável. O envio usa modelos aprovados pela Meta na Cloud API. Uma alternativa intermediária, sem custo por mensagem, é manter um grupo silencioso de WhatsApp por região de saída, alimentado pelas mensagens do Telegram.
+
+Nas duas etapas, a deduplicação impede que a mesma oportunidade seja reenviada sem mudança relevante de preço ou disponibilidade, e o Telegram também recebe os alertas internos de operação (falhas de integração e cota esgotada).
 
 ---
 
@@ -153,7 +157,8 @@ Componentes: Python 3.12, FastAPI, PostgreSQL, SQLAlchemy, Alembic, APScheduler,
 | 3 | Adaptadores Travelpayouts e SerpApi, PTAX, histórico imutável | Fase 0b aprovada |
 | 4 | Estatística, amostra de referência, Deal Score versionado | Fase 3 com algumas semanas de dados |
 | 5 | Calculadora de milhas, cadastro de promoções, fila de sinais RSS, adaptador manual de milhas | Fase 1 |
-| 6 | Assinantes, curadoria, resumos e envio via WhatsApp Cloud API | Empresa verificada na Meta e modelos aprovados |
+| 6a | Envio das oportunidades confirmadas pelo bot do Telegram, em formato pronto para encaminhar | Bot do Telegram criado |
+| 6b | Assinantes, preferências e envio via WhatsApp Cloud API | Validação concluída, empresa verificada na Meta e modelos aprovados |
 | 7 | Dashboard completo e relatórios históricos | Fase 4 |
 | 8 | Operação contínua, backups, monitoramento e revisão de custos | - |
 | Paralela | Adaptador de milhas de fornecedor contratado | Contrato assinado |

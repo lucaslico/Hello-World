@@ -1236,7 +1236,7 @@ As alterações abaixo prevalecem sobre o texto original quando houver conflito.
 
 O sistema passa a alimentar um produto de assinatura mensal, no qual os assinantes recebem pelo WhatsApp as melhores oportunidades de voo identificadas pelo monitoramento contínuo.
 
-O Telegram deixa de ser o canal principal de notificação. O canal principal passa a ser o WhatsApp, e o Telegram pode continuar como canal interno de operação (alertas para a equipe, falhas de integração).
+O canal final para os assinantes é o WhatsApp. Na fase de validação, as oportunidades são enviadas por um bot do Telegram ao responsável pela EasyGoing, que as encaminha manualmente aos clientes. O Telegram continua depois como canal interno de operação (alertas para a equipe e falhas de integração).
 
 ## 22.2. Região Sul nas origens
 
