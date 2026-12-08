@@ -7,3 +7,9 @@ Monitoramento contínuo de passagens aéreas em dinheiro e milhas, com entrega d
 - [Especificação](docs/ESPECIFICACAO.md)
 - [Fase 0: fontes de dados e viabilidade](docs/DATA_SOURCES.md)
 - [Proposta de arquitetura](docs/ARCHITECTURE.md)
+
+---
+
+Teste
+
+Hoje falaremos sobre os benefícios do rosbife.
