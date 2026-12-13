@@ -44,9 +44,9 @@ Este guia foi escrito para quem nunca fez isso antes. Ele explica como criar tr�
    - Tipo de projeto: canal de mensagens ou serviço de alertas.
    - Descrição: "Serviço de alertas de passagens aéreas para assinantes no Brasil".
    - **Se o site exigir o endereço de um site e a EasyGoing não tiver um, pare aqui e avise o Lucas.** Não invente um endereço.
-6. No menu, entre em **Programs** (Programas), procure **Aviasales** e clique para participar (**Join** ou **Conectar**). Esse passo é obrigatório, porque os dados de passagens só são liberados para quem participa do programa da Aviasales.
-7. Abra o seu **Profile** (Perfil) e procure a aba **API token**. A sequência de letras e números que aparece ali é **a chave da Travelpayouts**.
-8. No canto inferior esquerdo da tela aparece um número chamado **Partner ID** ou **marker**. Esse número **não é secreto** e pode ser enviado normalmente ao Lucas.
+6. No menu, entre em **Programs** (Programas) e procure **Aviasales**. Em contas novas, a Aviasales costuma vir conectada automaticamente, e por isso não aparece nenhum botão **Join** ou **Conectar**. O sinal de que está tudo certo é o cartão mostrar **Reward rate**, **Cookie lifetime** e os botões **Generate links** e **Performance**. Se aparecer um botão **Join** ou **Conectar**, clique nele, porque os dados de passagens só são liberados para quem participa do programa da Aviasales.
+7. Abra o **Profile** (Perfil) e procure a aba **API token**. A sequência de letras e números que aparece ali é a chave da Travelpayouts. Ela é secreta: não tire print dessa tela e não envie a chave por chat ou e-mail. Se ela aparecer por engano num print enviado a alguém, clique em **Regenerate token** para gerar uma nova, e a antiga deixa de funcionar.
+8. Na página da Aviasales, na parte **API**, ao lado do token, aparece um número chamado **My Partner ID** (também chamado de **marker**). Esse número **não é secreto** e pode ser enviado normalmente ao Lucas.
 
 **Observação:** o nome dos menus pode mudar um pouco. Se não encontrar algum item, procure pelas palavras "API token" e "Aviasales" na tela.
 
