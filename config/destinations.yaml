@@ -1,0 +1,6 @@
+# Regiões de destino. Uma pesquisa para a região considera todos os seus aeroportos.
+regions:
+  - {code: ORL, name: Orlando, airports: [MCO]}
+  - {code: CAL, name: Califórnia, airports: [LAX]}
+  - {code: NYC, name: Nova York, airports: [JFK, EWR]}
+  - {code: PAR, name: Paris, airports: [CDG, ORY]}

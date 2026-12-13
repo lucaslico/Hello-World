@@ -1,0 +1,17 @@
+# Segredos
+.env
+
+# Arquivos HAR e capturas podem conter dados de navegação
+*.har
+har/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Bancos locais
+*.db
+pgdata/

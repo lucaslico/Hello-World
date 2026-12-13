@@ -1,0 +1,80 @@
+# Parâmetros do motor de datas e do planejador. Todos os valores podem ser alterados sem mexer no código.
+search_window:
+  horizon_days: 365          # horizonte de pesquisa a partir de hoje
+  min_stay_days: 5           # permanência mínima
+  max_stay_days: 15          # permanência máxima
+  return_within_horizon: true
+  adults: 1
+  cabin: economy
+
+# Intervalo mínimo entre duas coletas da mesma combinação, por nível de prioridade da origem.
+frequency_hours:
+  priority: 6
+  intermediate: 24
+  low: 48
+
+# Amostra de referência (camada 3): posições relativas fixas, para estatísticas sem viés.
+reference_sample:
+  departure_offsets_days: [30, 60, 90, 120, 180, 270]
+  stays_days: [7, 10]
+  every_hours: 168           # uma vez por semana
+
+# Fontes, cotas e ritmo. O planejador nunca agenda além da cota e o worker respeita o intervalo.
+sources:
+  travelpayouts:
+    kind: cash_cache
+    enabled: true
+    daily_limit: 2000
+    min_interval_seconds: 2
+    active_hours: [0, 24]
+  google_flights_direct:
+    kind: cash_live
+    enabled: false           # liga depois do teste no PC
+    daily_limit: 2900
+    min_interval_seconds: 20
+    active_hours: [7, 23]
+  serpapi:
+    kind: cash_live
+    enabled: false           # reserva; plano Free tem 250 buscas por mês
+    daily_limit: 8
+    monthly_limit: 250
+    min_interval_seconds: 5
+    active_hours: [0, 24]
+  smiles_guest:
+    kind: award
+    enabled: false           # depende da análise dos HAR
+    daily_limit: 1900
+    min_interval_seconds: 30
+    active_hours: [7, 23]
+
+# Bloqueio e novas tentativas.
+retry:
+  max_attempts: 4
+  backoff_base_seconds: 60
+  block_pause_minutes: 120   # pausa da fonte ao receber 403, 429 ou página de verificação
+
+# Pontuação de prioridade (determinística).
+priority:
+  tier_weight: {priority: 30, intermediate: 15, low: 5}
+  near_departure_days: 90    # datas de ida até 90 dias à frente ganham pontos
+  near_departure_weight: 20
+  holiday_weight: 15         # ida ou volta tocando feriado ou alta temporada
+  under_observed_weight: 20  # combinações com poucas coletas bem-sucedidas
+  under_observed_threshold: 3
+
+promotion_feeds:
+  - {name: Melhores Destinos, url: "https://www.melhoresdestinos.com.br/feed"}
+  - {name: Passageiro de Primeira, url: "https://passageirodeprimeira.com/feed/"}
+
+promotion_keywords:
+  - transferência bonificada
+  - bônus na transferência
+  - bônus de transferência
+  - transfira
+  - compra de milhas
+  - compra de pontos
+  - milhas com desconto
+  - pontos com desconto
+  - clube smiles
+  - clube latam pass
+  - clube azul
